@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotizador PocaMarket</title>
+<style>
+:root{
+  --pink:#f5c37c; --pink2:#f5c37c; --soft:#f7efe3;
+  --text:#493b43; --muted:#8d7c85; --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; padding:18px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 8% 8%,#f5c37c 0,transparent 30%),
+    radial-gradient(circle at 92% 92%,#f5c37c 0,transparent 30%),#fffafc;
+}
+.card{
+  width:min(430px,100%); background:rgba(255,255,255,.96);
+  border:1px solid #f0dce6; border-radius:26px;
+  box-shadow:0 18px 45px rgba(112,72,94,.14); overflow:hidden;
+}
+.top{text-align:center;padding:30px 24px 23px;background:linear-gradient(145deg,#ebdfcf,#f5c37c)}
+.logo{font-size:31px;margin-bottom:8px}
+h1{margin:0;font-size:26px;letter-spacing:-.6px}
+.sub{margin:7px 0 0;color:var(--muted);font-size:14px}
+.main{padding:26px 24px 28px}
+label{display:block;font-size:14px;font-weight:750;margin-bottom:8px}
+.wrap{position:relative}
+.prefix{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted)}
+input{
+  width:100%; padding:15px 15px 15px 34px;
+  border:1.5px solid #ebdfcf;border-radius:15px;
+  outline:none;font-size:18px;color:var(--text);background:#fff;
+}
+input:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(217,130,170,.15)}
+.help{font-size:12px;color:var(--muted);margin-top:7px}
+.result{
+  margin-top:22px;padding:23px 16px;text-align:center;
+  background:var(--soft);border:1px solid #b6ab9c;border-radius:19px;
+}
+.result small{color:var(--muted);font-weight:700}
+.amount{font-size:36px;font-weight:850;color:var(--pink2);margin-top:3px}
+.note{font-size:11px;color:var(--muted);line-height:1.45;margin-top:8px}
+button{
+  width:100%;margin-top:16px;border:0;border-radius:15px;
+  padding:14px;background:var(--pink2);color:white;
+  font-size:14px;font-weight:800;cursor:pointer;
+}
+.footer{text-align:center;padding:0 24px 23px;font-size:11px;color:#b6ab9c;line-height:1.5}
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="top">
+    <div class="logo">FoxyFoxni</div>
+    <h1>Cotizador PocaMarket</h1>
+  </header>
+
+  <section class="main">
+    <label for="usd">Precio en Pocamarket (USD)</label>
+    <div class="wrap">
+      <span class="prefix">$</span>
+      <input id="usd" type="number" min="0" step="0.01" inputmode="decimal" placeholder="00.00" autocomplete="off">
+    </div>
+
+
+    <div class="result" aria-live="polite">
+      <small>PRECIO EN MXN</small>
+      <div class="amount" id="result">$0.00 MXN</div>
+      <div class="note">El precio mostrado corresponde únicamente al valor de la merch y no incluye envío u otros cargos.</div>
+    </div>
+
+    <button id="clear">Limpiar</button>
+  </section>
+
+  <footer class="footer">
+    ¿Quieres comprarla? Mándanos el link de tu photocard por mensaje 💗
+  </footer>
+</main>
+
+<script>
+/*
+  CONFIGURACIÓN INTERNA
+  Este valor NO aparece en la calculadora pública.
+  Para actualizarlo, cambia únicamente el número de abajo.
+*/
+const INTERNAL_EXCHANGE_RATE = 20;
+
+const usd = document.getElementById('usd');
+const result = document.getElementById('result');
+
+function calculate(){
+  const price = parseFloat(usd.value);
+  if (!Number.isFinite(price) || price < 0){
+    result.textContent = '$0.00 MXN';
+    return;
+  }
+  const mxn = price * INTERNAL_EXCHANGE_RATE;
+  result.textContent = mxn.toLocaleString('es-MX',{
+    style:'currency', currency:'MXN', minimumFractionDigits:2
+  });
+}
+
+usd.addEventListener('input', calculate);
+
+document.getElementById('clear').addEventListener('click',()=>{
+  usd.value='';
+  result.textContent='$0.00 MXN';
+  usd.focus();
+});
+</script>
+</body>
+</html>
